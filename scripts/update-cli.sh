@@ -3,6 +3,7 @@
 #
 #   scripts/update-cli.sh 1.1.1
 #
+# Chaque archive doit contenir exactement deux fichiers ordinaires : localepilot et EULA.txt.
 # Le binaire macOS doit porter la signature de GLabs325 et être notarisé. Les archives Linux ne sont pas signées :
 # leur empreinte est seulement calculée. Aucun binaire n'est exécuté. Ne fait ni commit ni push.
 set -euo pipefail
@@ -23,6 +24,12 @@ trap 'rm -rf "$tmp"' EXIT
 for platform in macos-arm64 linux-x64 linux-arm64; do
   echo "Téléchargement de ${base}/localepilot-${version}-${platform}.tar.gz"
   curl -fsSL "${base}/localepilot-${version}-${platform}.tar.gz" -o "${tmp}/${platform}.tar.gz"
+  members="$(tar -tzf "${tmp}/${platform}.tar.gz" | LC_ALL=C sort)"
+  types="$(tar -tvzf "${tmp}/${platform}.tar.gz" | cut -c1 | sort -u)"
+  if [ "$members" != $'EULA.txt\nlocalepilot' ] || [ "$types" != "-" ]; then
+    echo "localepilot-cli : contenu inattendu dans l'archive ${platform}, rien changé." >&2
+    exit 1
+  fi
 done
 
 tar -xOzf "${tmp}/macos-arm64.tar.gz" localepilot > "${tmp}/localepilot"
