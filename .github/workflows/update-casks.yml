@@ -16,7 +16,8 @@ concurrency:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    # macOS est nécessaire pour contrôler la signature Apple des DMG.
+    runs-on: macos-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

@@ -53,7 +53,7 @@ scripts/update-cask.sh ramille 1.0.1 1000123   # version, then build number (tag
 scripts/update-cask.sh localepilot 1.0.1       # tag v1.0.1
 ```
 
-The scripts download the published disk image, compute its SHA-256 and rewrite the `version` and `sha256` lines. They never open the image and never commit by hand: review `git diff` before committing.
+The scripts need a Mac. They download the published disk image, check that it is signed by GLabs325 and notarized by Apple, compute its SHA-256 and rewrite the `version` and `sha256` lines. They never open the image and never commit by hand: review `git diff` before committing.
 
 If the Actions tab shows the workflow as disabled (GitHub does that after 60 days without activity in a public repository), enable it again there.
 
