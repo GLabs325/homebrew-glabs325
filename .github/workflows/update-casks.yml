@@ -1,7 +1,7 @@
 name: Mise à jour des casks
 
 # Deux fois par jour (heure UTC : 06 h 23 et 18 h 23), et à la demande depuis l'onglet Actions.
-# Le travail est fait par scripts/check-updates.sh, à partir du fichier de mises à jour de chaque app.
+# Le travail est fait par scripts/check-updates.sh (apps) et scripts/check-cli.sh (CLI), à partir du fichier de mises à jour de chaque app.
 on:
   schedule:
     - cron: "23 6,18 * * *"
@@ -16,26 +16,23 @@ concurrency:
 
 jobs:
   update:
-    # macOS est nécessaire pour contrôler la signature Apple des DMG.
+    # macOS est nécessaire pour contrôler la signature Apple des fichiers téléchargés.
     runs-on: macos-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
-      - name: Chercher de nouvelles versions publiées
+      - name: Chercher de nouvelles versions des apps
         run: scripts/check-updates.sh
 
       - name: Enregistrer les casks modifiés
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- Casks; then
-            echo "Aucun cask modifié."
-          else
-            names="$(git diff --name-only -- Casks | xargs -n1 basename | sed 's/\.rb$//' | paste -sd, -)"
-            git commit -am "Casks : mise à jour automatique (${names})" -m "Version lue dans le fichier de mises à jour de l'app, empreinte calculée sur le DMG publié."
-            git push
-          fi
+        run: scripts/commit-updates.sh Casks
+
+      - name: Chercher une nouvelle version du CLI
+        run: scripts/check-cli.sh
+
+      - name: Enregistrer la formule modifiée
+        run: scripts/commit-updates.sh Formula
 
       - name: Garder les vérifications planifiées actives
         # GitHub désactive les tâches planifiées d'un dépôt public après 60 jours sans activité.

@@ -9,9 +9,8 @@
 # Le DMG doit porter la signature Developer ID de GLabs325 et être notarisé par Apple, sinon le cask reste inchangé
 # (macOS requis). Il n'est jamais ouvert ni monté ; il est supprimé après le calcul.
 set -euo pipefail
-
-TEAM_ID="AU29J2K98M"
 cd "$(dirname "$0")/.."
+source scripts/signature.sh
 
 app="${1:-}"
 version="${2:-}"
@@ -49,11 +48,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 echo "Téléchargement de ${base}/${file}"
 curl -fsSL "${base}/${file}" -o "${tmp}/app.dmg"
-requirement="anchor apple generic and certificate leaf[subject.OU] = \"${TEAM_ID}\" and notarized"
-if ! codesign --verify --strict --check-notarization -R="$requirement" "${tmp}/app.dmg"; then
-  echo "${app} : signature ou notarisation refusée, cask inchangé." >&2
-  exit 1
-fi
+require_signature "$app" "${tmp}/app.dmg"
 sha="$(shasum -a 256 "${tmp}/app.dmg" | cut -d' ' -f1)"
 
 sed -E "s/^  version \".*\"/  version \"${newversion}\"/; s/^  sha256 \".*\"/  sha256 \"${sha}\"/" "$cask" > "${tmp}/cask.rb"
