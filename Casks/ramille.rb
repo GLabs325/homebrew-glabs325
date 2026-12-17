@@ -3,7 +3,7 @@ cask "ramille" do
   version "1.1.0,1010099"
   sha256 "27d042c717a60378b537e145f35caf01d84161aee22b68e315b5a466691e0ffd"
 
-  url "https://github.com/ramah/ramille-releases/releases/download/v#{version.csv.first}-b#{version.csv.second}/Ramille-#{version.csv.first}.dmg"
+  url "https://ramille.app/updates/download/v#{version.csv.first}-b#{version.csv.second}/Ramille-#{version.csv.first}.dmg"
   name "Ramille"
   desc "Git client that shows what you are about to push and the conflicts to expect"
   homepage "https://ramille.app/"
