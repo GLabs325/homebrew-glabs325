@@ -1,6 +1,6 @@
 cask "localepilot" do
-  version "1.0.0"
-  sha256 "88697b6db5258b42f60ed3f4e05e7eb24658c6c384d04349d9d4ca591b652af6"
+  version "1.1.0"
+  sha256 "7ed4bb536b4423c5a7da47dd8914fb976772e50e4b5cfae4859560b62494f228"
 
   url "https://github.com/ramah/localepilot-releases/releases/download/v#{version}/LocalePilot-#{version}-macos.dmg"
   name "LocalePilot"
