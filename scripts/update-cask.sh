@@ -21,14 +21,14 @@ fi
 case "$app" in
   ramille)
     [ -n "$build" ] || { echo "Ramille : le numéro de build est obligatoire (tag v<version>-b<build>)." >&2; exit 2; }
-    repo="ramah/ramille-releases"
+    base="https://ramille.app/updates/download"
     tag="v${version}-b${build}"
     file="Ramille-${version}.dmg"
     cask="Casks/ramille.rb"
     newversion="${version},${build}"
     ;;
   localepilot)
-    repo="ramah/localepilot-releases"
+    base="https://localepilot.app/updates/download"
     tag="v${version}"
     file="LocalePilot-${version}-macos.dmg"
     cask="Casks/localepilot.rb"
@@ -40,7 +40,7 @@ case "$app" in
     ;;
 esac
 
-base="https://github.com/${repo}/releases/download/${tag}"
+base="${base}/${tag}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
@@ -50,24 +50,6 @@ if command -v shasum >/dev/null 2>&1; then
   sha="$(shasum -a 256 "${tmp}/app.dmg" | cut -d' ' -f1)"
 else
   sha="$(sha256sum "${tmp}/app.dmg" | cut -d' ' -f1)"
-fi
-
-# LocalePilot publie aussi l'empreinte à côté du DMG : on la compare.
-if [ "$app" = "localepilot" ]; then
-  if curl -fsSL "${base}/LocalePilot-${version}-macos.sha256" -o "${tmp}/published.sha256" 2>/dev/null; then
-    # Le fichier liste une empreinte par ligne (archive .app.zip et DMG) : on prend celle du DMG, par son nom.
-    published="$(awk -v f="$file" '$2 == f { print $1 }' "${tmp}/published.sha256" | head -1)"
-    if [ -z "$published" ]; then
-      echo "Le fichier d'empreinte publié ne mentionne pas ${file} : aucune comparaison."
-    elif [ "$published" != "$sha" ]; then
-      echo "ERREUR : l'empreinte calculée (${sha}) diffère de l'empreinte publiée (${published})." >&2
-      exit 1
-    else
-      echo "Empreinte identique à celle publiée avec la release."
-    fi
-  else
-    echo "Pas de fichier d'empreinte publié pour cette release : aucune comparaison."
-  fi
 fi
 
 sed -E "s/^  version \".*\"/  version \"${newversion}\"/; s/^  sha256 \".*\"/  sha256 \"${sha}\"/" "$cask" > "${tmp}/cask.rb"

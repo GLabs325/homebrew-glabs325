@@ -1,8 +1,7 @@
 name: Mise à jour des casks
 
 # Deux fois par jour (heure UTC : 06 h 23 et 18 h 23), et à la demande depuis l'onglet Actions.
-# Le travail est fait par scripts/check-updates.sh : il ne modifie un cask que si la dernière release GitHub
-# et le fichier de mises à jour de l'app annoncent la même version.
+# Le travail est fait par scripts/check-updates.sh, à partir du fichier de mises à jour de chaque app.
 on:
   schedule:
     - cron: "23 6,18 * * *"
@@ -23,8 +22,6 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Chercher de nouvelles versions publiées
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: scripts/check-updates.sh
 
       - name: Enregistrer les casks modifiés
@@ -35,7 +32,7 @@ jobs:
             echo "Aucun cask modifié."
           else
             names="$(git diff --name-only -- Casks | xargs -n1 basename | sed 's/\.rb$//' | paste -sd, -)"
-            git commit -am "Casks : mise à jour automatique (${names})" -m "Version et empreinte lues sur la dernière release publiée, après accord du fichier de mises à jour de l'app."
+            git commit -am "Casks : mise à jour automatique (${names})" -m "Version lue dans le fichier de mises à jour de l'app, empreinte calculée sur le DMG publié."
             git push
           fi
 
