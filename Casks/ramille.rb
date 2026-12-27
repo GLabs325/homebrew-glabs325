@@ -1,7 +1,7 @@
 cask "ramille" do
   # "version,build": the release tag is v<version>-b<build> (for example v1.0.0-b1000099).
-  version "1.1.0,1010099"
-  sha256 "27d042c717a60378b537e145f35caf01d84161aee22b68e315b5a466691e0ffd"
+  version "1.2.0,1020099"
+  sha256 "e47ff2252c076f12cd27591e7b38197c1e922e48c3e26ed969f49be9e6446186"
 
   url "https://ramille.app/updates/download/v#{version.csv.first}-b#{version.csv.second}/Ramille-#{version.csv.first}.dmg"
   name "Ramille"
