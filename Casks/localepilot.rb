@@ -1,6 +1,6 @@
 cask "localepilot" do
-  version "1.1.0"
-  sha256 "7ed4bb536b4423c5a7da47dd8914fb976772e50e4b5cfae4859560b62494f228"
+  version "1.2.0"
+  sha256 "da2cdc5eb055629ac46c35552f38d558299010c60b90e31396d5926f9b897fd9"
 
   url "https://localepilot.app/updates/download/v#{version}/LocalePilot-#{version}-macos.dmg"
   name "LocalePilot"
