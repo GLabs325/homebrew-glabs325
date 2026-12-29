@@ -1,24 +1,24 @@
 class LocalepilotCli < Formula
   desc "Check localization files (ARB, JSON, XLIFF, Android, Apple, gettext, YAML)"
   homepage "https://localepilot.app"
-  version "1.2.0"
+  version "1.2.1"
   license :cannot_represent
 
   on_macos do
     depends_on arch: :arm64
     on_arm do
-      url "https://localepilot.app/updates/download/v1.2.0/localepilot-1.2.0-macos-arm64.tar.gz"
-      sha256 "29d440b245e2f891abb529c158b3404944ab7f2f909920b0fb8f8ce094d249ba"
+      url "https://localepilot.app/updates/download/v1.2.1/localepilot-1.2.1-macos-arm64.tar.gz"
+      sha256 "5b57c46a340fd31a1f7916180a8de1c11c98839765b98e9f3317f8a7617b95f3"
     end
   end
   on_linux do
     on_intel do
-      url "https://localepilot.app/updates/download/v1.2.0/localepilot-1.2.0-linux-x64.tar.gz"
-      sha256 "eeaf68b156a3dc752b416e7d8a769bebb2172dd5241c6a4ed6c2affa2d5d8d4f"
+      url "https://localepilot.app/updates/download/v1.2.1/localepilot-1.2.1-linux-x64.tar.gz"
+      sha256 "ef55deb3a56aa31f697b0d677b0ad8bcd8c1515fdc7559a8a515a3eeab9646db"
     end
     on_arm do
-      url "https://localepilot.app/updates/download/v1.2.0/localepilot-1.2.0-linux-arm64.tar.gz"
-      sha256 "f95f8123a0a812465b6ec74e709589feaa81362d1b83179ebc3cd72d19e8fd09"
+      url "https://localepilot.app/updates/download/v1.2.1/localepilot-1.2.1-linux-arm64.tar.gz"
+      sha256 "0aff2b7447a9436db1f9af197fcbbddc8e661de685c25e076a39351ccb5f0ae9"
     end
   end
 
